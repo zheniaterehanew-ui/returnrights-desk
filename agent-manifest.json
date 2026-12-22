@@ -1,0 +1,89 @@
+{
+  "brand": "ReturnRights Desk Assistant",
+  "networks": [
+    {
+      "name": "returnrights_desk",
+      "front_man": "rights_concierge",
+      "hocon": "./returnrights_desk.network.json",
+      "description": "Check statutory return, legal warranty, burden-of-proof, and chargeback deadlines across the EU, UK, US, Ukraine, and Canada, update the case workbench, and seal a SHA-256 claim dossier.",
+      "tags": [
+        "agentified-website",
+        "consumer-rights",
+        "legal-tech",
+        "federated-peers"
+      ],
+      "sample_queries": [
+        "I bought a 1299 EUR laptop online in the EU 8 months ago and the USB-C ports died. The store told me to contact the manufacturer—what are my statutory rights?",
+        "Update my case workbench for a faulty 420 GBP baby stroller delivered 18 days ago in the UK paid by credit card, and log a defect photo as evidence.",
+        "Seal a SHA-256 claim dossier requesting a full_refund under the name Alex Morgan.",
+        "Can you check if my CityFold baby stroller has an active U.S. or Canadian safety recall?",
+        "My flight from Berlin to London was delayed 5 hours—what compensation can I claim?",
+        "Can you file a court lawsuit or initiate a bank chargeback on my behalf?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://chen931222.github.io",
+    "https://flightrights-desk.bedir-ai.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers (Recalled? and FlightRights Desk), after the visitor agrees on a consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "returnrights_desk",
+    "front_man": "rights_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f2a4a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "returnrights_desk",
+        "front_man": "rights_concierge",
+        "aliases": [
+          "returnrights_desk",
+          "rights_concierge"
+        ],
+        "url": "returnrights_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "evaluate_consumer_rights",
+      "check_dispute_rails",
+      "set_case_draft",
+      "add_evidence_item",
+      "set_evidence_list",
+      "seal_claim_dossier"
+    ]
+  }
+}

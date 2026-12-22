@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReturnRights Desk — Open Agentic Consumer Warranty &amp; Refund Workbench</title>
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="eyebrow">Open Agentic Web · Deterministic Consumer Law Workbench</span>
+        <h1>ReturnRights Desk</h1>
+        <p class="lead">Verify statutory return, legal warranty, reversed burden-of-proof, and chargeback deadlines across the EU, UK, US, Ukraine, and Canada—calculated by deterministic code in your browser, with SHA-256 tamper-evident claim dossiers.</p>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-solid">Zero AI Key Required for Workbench</span>
+        <span class="badge badge-outline">Case State <strong id="case-version">v0</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="presets-bar" aria-label="Sample consumer disputes">
+      <span class="presets-label">Try a realistic case:</span>
+      <button type="button" id="preset-eu_laptop" class="btn-chip">EU Faulty Laptop (Month 8)</button>
+      <button type="button" id="preset-uk_stroller" class="btn-chip">UK Faulty Stroller (Day 18)</button>
+      <button type="button" id="preset-ua_repair_delay" class="btn-chip">Ukraine Delayed Repair (Day 22)</button>
+      <a href="#assistant" class="btn-chip btn-chip-accent">Jump to AI Assistant ↓</a>
+    </section>
+
+    <section class="verdict-card" aria-labelledby="verdict-heading">
+      <div class="verdict-top">
+        <div>
+          <h2 id="verdict-heading">Statutory Assessment</h2>
+          <p id="verdict-statute" class="muted">Calculating statutory framework…</p>
+        </div>
+        <a id="verdict-source-link" class="source-link" href="https://eur-lex.europa.eu/eli/dir/2019/771/oj" target="_blank" rel="noopener noreferrer">Official statute reference</a>
+      </div>
+      <p id="verdict-primary" class="verdict-primary"></p>
+      <p id="penalty-banner" class="penalty-banner" role="status"></p>
+
+      <div class="metrics-grid">
+        <div class="metric">
+          <span class="metric-label">Cooling-Off / Withdrawal</span>
+          <strong id="metric-cooling">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Legal Guarantee Window</span>
+          <strong id="metric-guarantee">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Burden of Proof</span>
+          <strong id="metric-burden">—</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Payment Dispute / Chargeback</span>
+          <strong id="metric-chargeback">—</strong>
+        </div>
+      </div>
+
+      <div class="rebuttal-box">
+        <span class="rebuttal-tag">Merchant Pushback Counter</span>
+        <strong id="rebuttal-heading">No merchant pushback yet</strong>
+        <p id="rebuttal-text"></p>
+      </div>
+    </section>
+
+    <div class="workbench-grid">
+      <section class="panel" aria-labelledby="case-heading">
+        <h2 id="case-heading">1. Case Details</h2>
+        <p id="workbench-error" class="error-text" role="alert"></p>
+        <form id="case-form" class="stack-form">
+          <div class="form-row">
+            <label>
+              Jurisdiction
+              <select id="field-jurisdiction" name="jurisdiction">
+                <option value="EU">European Union (Dir. 2019/771 &amp; 2011/83/EU)</option>
+                <option value="UK">United Kingdom (Consumer Rights Act 2015)</option>
+                <option value="US">United States (Magnuson-Moss &amp; Reg Z)</option>
+                <option value="UA">Ukraine (Law No. 1023-XII)</option>
+                <option value="CA">Canada (Provincial Sale of Goods &amp; QC CPA)</option>
+              </select>
+            </label>
+            <label>
+              Purchase Channel
+              <select id="field-channel" name="channel">
+                <option value="online">Online / Distance Sale</option>
+                <option value="in_store">In-Store Retail</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Product Name
+              <input id="field-product" name="productName" type="text" maxlength="120" required>
+            </label>
+            <label>
+              Merchant / Seller
+              <input id="field-merchant" name="merchantName" type="text" maxlength="120" required>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Payment Method
+              <select id="field-payment" name="paymentMethod">
+                <option value="credit_card">Credit Card (Visa / MC / Amex)</option>
+                <option value="debit_card">Debit Card (Visa / MC)</option>
+                <option value="paypal">PayPal Buyer Protection</option>
+                <option value="bank_transfer">Bank Transfer / SEPA / Wire</option>
+                <option value="crypto_cash">Crypto / Cash / Voucher</option>
+              </select>
+            </label>
+            <div class="form-row-tight">
+              <label>
+                Price
+                <input id="field-price" name="purchasePrice" type="number" min="0" step="0.01" required>
+              </label>
+              <label>
+                Currency
+                <input id="field-currency" name="currency" type="text" maxlength="3" required>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Purchase Date
+              <input id="field-purchase-date" name="purchaseDate" type="date" required>
+            </label>
+            <label>
+              Delivery Date
+              <input id="field-delivery-date" name="deliveryDate" type="date" required>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input id="field-defective" name="isDefective" type="checkbox" checked>
+              Item is defective / not as described
+            </label>
+            <label class="checkbox-label">
+              <input id="field-withdrawal-info" name="sellerGaveWithdrawalInfo" type="checkbox" checked>
+              Seller gave written withdrawal notice
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>
+              Merchant Pushback / Excuse
+              <select id="field-excuse" name="merchantExcuse">
+                <option value="none">No pushback yet</option>
+                <option value="store_14_day_expired">"Our 14-day / 30-day store return policy expired"</option>
+                <option value="contact_manufacturer">"Contact the manufacturer, not the retailer"</option>
+                <option value="no_original_box">"No original box / packaging"</option>
+                <option value="warranty_void_sticker">"Warranty void if opened / third-party repair"</option>
+                <option value="store_credit_only">"Store credit or voucher only"</option>
+                <option value="restocking_fee_defect">"Restocking / diagnostic / return shipping fee"</option>
+              </select>
+            </label>
+            <label>
+              Warranty Repair Days Elapsed (UA 1%/day rule)
+              <input id="field-repair-days" name="repairDaysElapsed" type="number" min="0" max="365" value="0">
+            </label>
+          </div>
+
+          <label>
+            Defect or Return Summary
+            <textarea id="field-defect-summary" name="defectSummary" rows="2" maxlength="400"></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary">Recalculate Statutory Rights</button>
+        </form>
+
+        <div class="private-vault" aria-labelledby="vault-heading">
+          <h3 id="vault-heading">Local-Only Private Vault (Never Exposed to AI or Peers)</h3>
+          <p class="small muted">Keep your invoice number, email, or personal notes here in memory only. None of the AI assistant tools or peer bridges can read these fields.</p>
+          <div class="form-row">
+            <label>
+              Private Order / Invoice ID
+              <input id="vault-order-ref" type="text" placeholder="e.g. INV-2026-88412">
+            </label>
+            <label>
+              Your Contact Email (Local Only)
+              <input id="vault-email" type="email" placeholder="you@example.com">
+            </label>
+          </div>
+          <label>
+            Private Case Notes (Local Only)
+            <input id="vault-notes" type="text" placeholder="Personal timeline or bank ticket reference">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">2. Evidence &amp; Tamper-Evident Dossier (<span id="evidence-count">0</span>)</h2>
+        <form id="evidence-form" class="evidence-add-form">
+          <select id="ev-kind" aria-label="Evidence kind">
+            <option value="receipt">Receipt / Invoice</option>
+            <option value="defect_photo">Defect Photo / Video</option>
+            <option value="merchant_reply">Merchant Email / Chat</option>
+            <option value="repair_ticket">Repair Intake Ticket</option>
+            <option value="shipping_proof">Delivery / Return Tracking</option>
+            <option value="other">Other Evidence</option>
+          </select>
+          <input id="ev-summary" type="text" maxlength="200" placeholder="Short description (e.g. Photo of dead USB-C port)" required>
+          <input id="ev-date" type="date" aria-label="Evidence date">
+          <button type="submit" class="btn-secondary">Add</button>
+        </form>
+        <ul id="evidence-list" class="evidence-list"></ul>
+
+        <h3>Formal Statutory Notice Preview</h3>
+        <pre id="notice-preview" class="notice-preview"></pre>
+
+        <h3>Seal Claim Dossier (SHA-256)</h3>
+        <p id="seal-error" class="error-text" role="alert"></p>
+        <form id="seal-form" class="stack-form">
+          <div class="form-row">
+            <label>
+              Claimant Name (for Notice Header)
+              <input id="seal-claimant-name" type="text" maxlength="80" placeholder="e.g. Alex Morgan" required>
+            </label>
+            <label>
+              Requested Statutory Remedy
+              <select id="seal-remedy">
+                <option value="full_refund">Full Refund to Original Payment Method</option>
+                <option value="free_repair">Free Statutory Repair</option>
+                <option value="replacement">Free Identical Replacement</option>
+                <option value="price_reduction">Proportional Price Reduction</option>
+                <option value="chargeback_escalation">Card / PayPal Dispute Escalation</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary">Seal Claim Dossier (SHA-256)</button>
+        </form>
+
+        <div class="sealed-box">
+          <pre id="sealed-dossier-output" class="sealed-output"></pre>
+          <div class="sealed-actions">
+            <button type="button" id="verify-seal-btn" class="btn-secondary">Re-Verify SHA-256</button>
+            <button type="button" id="export-seal-btn" class="btn-secondary">Download JSON Receipt</button>
+            <span id="verify-seal-result" class="small muted" role="status"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="facts-panel" aria-labelledby="facts-heading">
+      <h2 id="facts-heading">Scope, Privacy &amp; Linked Open Agentic Peers</h2>
+      <ul class="facts-list">
+        <li><strong>Statutory Scope:</strong> <span id="fact-scope">Deterministic consumer goods warranty, cooling-off withdrawal, repair delay penalty, and payment-rail chargeback deadlines for EU (Directive 2019/771 &amp; 2011/83/EU), UK (Consumer Rights Act 2015), US (Magnuson-Moss &amp; Reg Z), Ukraine (Law No. 1023-XII), and Canada (Provincial Sale of Goods &amp; Quebec CPA).</span></li>
+        <li><strong>Privacy &amp; Data Flow:</strong> <span id="fact-privacy">The interactive workbench runs 100% locally in your browser with no AI key. When you use the embedded AI assistant below, your messages and the public case state read by its tools go to the LLM provider you configure. Your Local-Only Private Vault fields are never exposed to the assistant or to peer sites.</span></li>
+        <li><strong>Not Supported Here:</strong> <span id="fact-unsupported">ReturnRights Desk does not file court claims or bank chargebacks on your behalf, send emails to merchants, accept payments, give personalized formal legal representation, cover B2B commercial contracts, real estate, or airline ticket compensation (see FlightRights Desk below).</span></li>
+      </ul>
+      <div id="partner-links" class="partner-links">
+        <span>Federated Open Agentic Web Peers (asked only after your Consent Card):</span>
+        <a id="partner-recalled-link" href="https://chen931222.github.io/recalled/" target="_blank" rel="noopener noreferrer">Recalled? (U.S. CPSC &amp; Health Canada Baby/Kids Recall Notices)</a>
+        <a id="partner-flightrights-link" href="https://flightrights-desk.bedir-ai.workers.dev/" target="_blank" rel="noopener noreferrer">FlightRights Desk (EU261 / UK261 / US DOT Air Passenger Rights)</a>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask ReturnRights Desk</h2>
+      <p>Ask about your statutory warranty, cooling-off, or chargeback deadlines across the EU, UK, US, Ukraine, and Canada, update the case workbench, check merchant pushback rebuttals, seal a SHA-256 claim dossier after your confirmation, or ask our linked peers Recalled? (for baby/kids product recalls) and FlightRights Desk (for flight delays/cancellations).</p>
+      <p class="assistant-note">Your messages and this page's public case data go to the LLM provider you choose in the settings below. You confirm sealing any claim dossier before it happens, and you approve every cross-origin partner call on a Consent Card first.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>ReturnRights Desk · Open Agentic Web Challenge · Static HTTPS Bundle · Callable by any Open Agentic Website via <code>./bridge/action-bridge.html</code> (3 public read-only statutory actions).</p>
+    </div>
+  </footer>
+</body>
+</html>

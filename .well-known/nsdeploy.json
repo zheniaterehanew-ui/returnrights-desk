@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "returnrights_desk",
+      "front_man": "rights_concierge",
+      "aliases": [
+        "returnrights_desk",
+        "rights_concierge"
+      ],
+      "url": "returnrights_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
